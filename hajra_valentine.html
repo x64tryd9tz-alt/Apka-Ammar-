@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love Hajra 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #ff9a9e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        @keyframes gradientShift { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+
+        /* Floating Elements */
+        .floating-element { position: fixed; pointer-events: none; z-index: 1; opacity: 0.8; }
+        .heart { color: #ff1744; animation: floatUp 8s linear infinite; text-shadow: 0 0 10px rgba(255,23,68,0.5); }
+        .sparkle { color: #ffd700; animation: sparkle 3s linear infinite; }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; transform: scale(1); }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(0.5) rotate(360deg); opacity: 0; }
+        }
+        @keyframes sparkle { 0%,100%{opacity:0;transform:scale(0);}50%{opacity:1;transform:scale(1);} }
+
+        /* Main Container */
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; position: relative; z-index: 10; min-height: 100vh; display:flex; flex-direction:column; justify-content:center; }
+        .name-header { font-family: 'Great Vibes', cursive; font-size: 4em; color: #fff; text-align: center; text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255,105,180,0.8); margin-bottom: 30px; animation: titleGlow 2s ease-in-out infinite alternate; letter-spacing:2px; }
+        @keyframes titleGlow { from{ text-shadow:3px 3px 6px rgba(0,0,0,0.3),0 0 20px rgba(255,105,180,0.8);} to{ text-shadow:3px 3px 6px rgba(0,0,0,0.3),0 0 40px rgba(255,105,180,1),0 0 60px rgba(255,20,147,0.8);} }
+
+        /* Message Cards */
+        .message-card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            margin: 15px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 0.8s forwards;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+        .message-card::before{
+            content:''; position:absolute; top:-3px; left:-3px; right:-3px; bottom:-3px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            border-radius:25px; z-index:-1; animation: borderRotate 3s linear infinite;
+        }
+        @keyframes borderRotate { 0%{filter:hue-rotate(0deg);}100%{filter:hue-rotate(360deg);} }
+        .message-card:nth-child(2) { animation-delay: 0.5s; }
+        .message-card:nth-child(3) { animation-delay: 1s; }
+        .message-card:nth-child(4) { animation-delay: 1.5s; }
+        @keyframes slideUp { to { transform: translateY(0); opacity: 1; } }
+
+        .message-text { font-size: 1.4em; color: #444; text-align: center; line-height: 1.6; font-weight: 500; font-style: italic; }
+        .heart-icon { color: #e91e63; display:inline-block; animation: heartbeat 1.5s ease-in-out infinite; }
+        @keyframes heartbeat { 0%,100%{transform:scale(1);}25%{transform:scale(1.2);}50%{transform:scale(1);}75%{transform:scale(1.1);} }
+
+        /* Question Section */
+        .question-section { margin: 40px 0; text-align: center; opacity: 0; animation: fadeIn 1s 2s forwards; }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .main-question { font-family: 'Great Vibes', cursive; font-size: 3.5em; color: #fff; text-shadow:4px 4px 8px rgba(0,0,0,0.4); margin-bottom:30px; line-height:1.2; }
+
+        /* Buttons */
+        .button-container { display:flex; gap:25px; justify-content:center; flex-wrap:wrap; margin:30px 0; }
+        .btn {
+            padding: 20px 50px; font-size:1.5em; border:none; border-radius:50px; cursor:pointer; transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            font-weight:700; text-transform:uppercase; letter-spacing:1px; position:relative; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.3);
+        }
+        .btn::before{ content:''; position:absolute; top:50%; left:50%; width:0; height:0; border-radius:50%; background:rgba(255,255,255,0.3); transform:translate(-50%,-50%); transition: width 0.6s, height 0.6s; }
+        .btn:active::before{ width:300px; height:300px; }
+
+        .btn-yes { background: linear-gradient(45deg,#ff416c,#ff4b2b); color:white; animation:pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{ box-shadow:0 10px 30px rgba(255,65,108,0.4);}50%{ box-shadow:0 10px 40px rgba(255,65,108,0.7);} }
+        .btn-yes:hover { transform: translateY(-5px) scale(1.05); box-shadow:0 20px 40px rgba(255,65,108,0.6); }
+        .btn-no { background: linear-gradient(45deg,#74b9ff,#0984e3); color:white; }
+        .btn-no:hover { transform: translateY(-5px); box-shadow:0 20px 40px rgba(116,185,255,0.6); }
+
+        /* Celebration Screen */
+        .celebration-screen { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center; flex-direction:column; animation: fadeIn 0.5s; }
+        .celebration-content { text-align:center; color:white; z-index:1001; padding:20px; }
+        .celebration-text { font-family:'Great Vibes', cursive; font-size:4em; margin-bottom:20px; animation: zoomIn 0.8s cubic-bezier(0.175,0.885,0.32,1.275); text-shadow:0 0 30px rgba(255,105,180,0.8); }
+        .celebration-subtext { font-size:1.8em; color:#ffd700; animation: slideUp 1s 0.3s both; }
+        @keyframes zoomIn { from{transform:scale(0);opacity:0;} to{transform:scale(1);opacity:1;} }
+
+        /* Fireworks Canvas */
+        #fireworksCanvas { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
+
+        /* Sad Response */
+        .sad-response { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background: linear-gradient(135deg,#667eea,#764ba2); padding:40px; border-radius:30px; text-align:center; color:white; font-size:1.5em; box-shadow:0 20px 60px rgba(0,0,0,0.4); z-index:500; animation:bounceIn 0.6s; max-width:90%; }
+        @keyframes bounceIn { 0%{transform:translate(-50%,-50%) scale(0);}50%{transform:translate(-50%,-50%) scale(1.1);}100%{transform:translate(-50%,-50%) scale(1);} }
+
+        /* Signature */
+        .signature { text-align:center; margin-top:40px; padding:25px; background:rgba(255,255,255,0.95); border-radius:20px; font-family:'Great Vibes', cursive; font-size:1.8em; color:#d63384; box-shadow:0 10px 30px rgba(0,0,0,0.2); opacity:0; animation: slideUp 1s 2.5s forwards; border:2px solid #ffb6c1; }
+
+        /* Music Control */
+        .music-control { position:fixed; bottom:30px; right:30px; width:60px; height:60px; background:rgba(255,255,255,0.95); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:100; box-shadow:0 5px 20px rgba(0,0,0,0.3); transition:all 0.3s; font-size:1.5em; border:3px solid #ff69b4; }
+        .music-control:hover{ transform:scale(1.1); box-shadow:0 8px 25px rgba(255,105,180,0.5); }
+        .music-control.playing { animation: rotate 3s linear infinite; }
+        @keyframes rotate { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+        /* Mobile */
+        @media (max-width:480px){ .name-header{font-size:3em;} .main-question{font-size:2.5em;} .btn{padding:15px 35px; font-size:1.2em;} .celebration-text{font-size:2.5em;} .message-text{font-size:1.2em;} }
+
+        /* Loading */
+        .loading-screen { position:fixed; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg,#667eea,#764ba2); display:flex; justify-content:center; align-items:center; z-index:2000; transition:opacity 0.5s; }
+        .loading-text { color:white; font-family:'Great Vibes', cursive; font-size:2.5em; animation:pulse 1.5s infinite; }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-text">Loading Love... 💕</div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112773.mp3" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Container -->
+    <div id="floatingContainer"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="name-header">Hajra Irfan <span class="heart-icon">💖</span></h1>
+
+        <div class="message-card">
+            <p class="message-text">
+                <span class="heart-icon">💕</span>
+                "You are my heart, my happiness, my everything."
+                <span class="heart-icon">💕</span>
+            </p>
+        </div>
+
+        <div class="message-card">
+            <p class="message-text">
+                <span class="heart-icon">✨</span>
+                "Every moment with you feels like a beautiful dream come true."
+                <span class="heart-icon">✨</span>
+            </p>
+        </div>
+
+        <div class="message-card">
+            <p class="message-text">
+                <span class="heart-icon">💫</span>
+                "I have a very special question for you..."
+                <span class="heart-icon">💫</span>
+            </p>
+        </div>
+
+        <div class="question-section" id="questionSection">
+            <h2 class="main-question">💞 Will You Be My Valentine? 💞</h2>
+            <div class="button-container">
+                <button class="btn btn-yes" onclick="celebrateYes()">Yes 💘</button>
+                <button class="btn btn-no" onclick="handleNo()">No 😢</button>
+            </div>
+        </div>
+
+        <div class="signature">
+            From your Ammar, with all my love 💌<br>
+            <small style="font-family: 'Poppins', sans-serif; font-size: 0.6em; color: #666;">Forever & Always ❤️</small>
+        </div>
+    </div>
+
+    <!-- Celebration Screen -->
+    <div class="celebration-screen" id="celebrationScreen">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="celebration-content">
+            <div class="celebration-text">🎉 Yay! 🎉<br> I Love You Hajra! ❤️</div>
+            <div class="celebration-subtext">
+                You said YES! 💕<br> You've made me the happiest person alive!<br>
+                <span style="font-size:0.8em; opacity:0.9;">This is the beginning of our forever... 💑</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sad Response Modal -->
+    <div class="sad-response" id="sadResponse">
+        <div style="font-size:2em; margin-bottom:10px;">🥺💔</div>
+        <div>Aww, please try again...</div>
+        <div style="font-size:0.8em; margin-top:10px; opacity:0.9;">My heart is waiting for your YES! 💝</div>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicBtn" onclick="toggleMusic()">
+        <span id="musicIcon">🎵</span>
+    </div>
+
+    <script>
+        // Loading screen hide
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    initAudio();
+                }, 500);
+            }, 1200);
+        });
+
+        // Audio setup
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+        let audioInitialized = false;
+
+        function initAudio() {
+            try {
+                music.volume = 0.4;
+            } catch(e) {}
+            playAudio();
+        }
+
+        function playAudio() {
+            music.play().then(() => {
+                isPlaying = true;
+                audioInitialized = true;
+                document.getElementById('musicBtn').classList.add('playing');
+                document.getElementById('musicIcon').innerHTML = '🎵';
+            }).catch(e => {
+                console.log('Autoplay blocked');
+                document.getElementById('musicIcon').innerHTML = '🔇';
+            });
+        }
+
+        function toggleMusic() {
+            if (!audioInitialized) { playAudio(); return; }
+            if (isPlaying) {
+                music.pause();
+                document.getElementById('musicBtn').classList.remove('playing');
+                document.getElementById('musicIcon').innerHTML = '🔇';
+            } else {
+                music.play();
+                document.getElementById('musicBtn').classList.add('playing');
+                document.getElementById('musicIcon').innerHTML = '🎵';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Floating hearts/sparkles
+        function createFloatingElements() {
+            const container = document.getElementById('floatingContainer');
+            const elements = ['💖','💕','💗','💓','💝','✨','⭐','🌟'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'floating-element ' + (Math.random()>0.5 ? 'heart' : 'sparkle');
+                el.innerHTML = elements[Math.floor(Math.random()*elements.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random()*20 + 20) + 'px';
+                el.style.animationDuration = (Math.random()*4 + 6) + 's';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 10000);
+            }, 400);
+        }
+        createFloatingElements();
+
+        // YES celebration
+        function celebrateYes() {
+            playSuccessSound();
+            const celebration = document.getElementById('celebrationScreen');
+            celebration.style.display = 'flex';
+            initFireworks();
+            document.getElementById('questionSection').style.display = 'none';
+            createExtraHearts();
+        }
+
+        function playSuccessSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                oscillator.connect(gainNode); gainNode.connect(audioContext.destination);
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                oscillator.frequency.setValueAtTime(1046.50, audioContext.currentTime + 0.3);
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.6);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.6);
+            } catch (e) { console.log('Audio API not available'); }
+        }
+
+        // NO handler
+        function handleNo() {
+            const sadResponse = document.getElementById('sadResponse');
+            sadResponse.style.display = 'block';
+            playSadSound();
+            const noBtn = document.querySelector('.btn-no');
+            noBtn.style.transform = `translate(${Math.random()*20-10}px, ${Math.random()*20-10}px)`;
+            setTimeout(() => {
+                sadResponse.style.display = 'none';
+                noBtn.style.transform = 'translate(0,0)';
+            }, 2500);
+        }
+
+        function playSadSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                oscillator.connect(gainNode); gainNode.connect(audioContext.destination);
+                oscillator.frequency.setValueAtTime(349.23, audioContext.currentTime);
+                oscillator.frequency.linearRampToValueAtTime(329.63, audioContext.currentTime + 0.3);
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) { console.log('Audio API not available'); }
+        }
+
+        // Fireworks
+        function initFireworks() {
+            const canvas = document.getElementById('fireworksCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            const particles = [];
+            const colors = ['#ff6b6b','#feca57','#48dbfb','#ff9ff3','#54a0ff','#5f27cd','#00d2d3','#ff9f43'];
+
+            class Particle {
+                constructor(x,y,color){ this.x=x; this.y=y; this.color=color; this.velocity={x:(Math.random()-0.5)*8,y:(Math.random()-0.5)*8}; this.alpha=1; this.friction=0.95; this.gravity=0.1; }
+                draw(){ ctx.save(); ctx.globalAlpha = this.alpha; ctx.beginPath(); ctx.arc(this.x,this.y,3,0,Math.PI*2); ctx.fillStyle=this.color; ctx.fill(); ctx.restore(); }
+                update(){ this.velocity.x *= this.friction; this.velocity.y *= this.friction; this.velocity.y += this.gravity; this.x += this.velocity.x; this.y += this.velocity.y; this.alpha -= 0.01; }
+            }
+
+            function createFirework(x,y){
+                for(let i=0;i<50;i++){ particles.push(new Particle(x,y,colors[Math.floor(Math.random()*colors.length)])); }
+            }
+
+            function animate(){
+                requestAnimationFrame(animate);
+                ctx.fillStyle = 'rgba(0,0,0,0.1)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+                for (let i = particles.length-1; i>=0; i--){
+                    const p = particles[i];
+                    if (p.alpha > 0){ p.update(); p.draw(); } else { particles.splice(i,1); }
+                }
+            }
+            animate();
+            setInterval(()=>{ createFirework(Math.random()*canvas.width, Math.random()*canvas.height*0.5); }, 800);
+            setInterval(()=>{ createFirework(canvas.width/2, canvas.height/2); }, 2000);
+        }
+
+        function createExtraHearts(){
+            const container = document.body;
+            const loveEmojis = ['❤️','💕','💖','💗','💓','💝','💘','💟'];
+            setInterval(()=>{
+                const heart = document.createElement('div');
+                heart.style.position='fixed';
+                heart.style.fontSize = (Math.random()*30 + 20) + 'px';
+                heart.style.left = Math.random()*100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.zIndex = '999';
+                heart.style.pointerEvents = 'none';
+                heart.innerHTML = loveEmojis[Math.floor(Math.random()*loveEmojis.length)];
+                heart.style.animation = 'floatUp 4s linear forwards';
+                container.appendChild(heart);
+                setTimeout(()=> heart.remove(), 4000);
+            }, 200);
+        }
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('fireworksCanvas');
+            if (canvas) { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        });
+    </script>
+</body>
+</html>
